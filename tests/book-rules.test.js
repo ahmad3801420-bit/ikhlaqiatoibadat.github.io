@@ -33,14 +33,16 @@ describe('book learning rules', () => {
   test('stars reflect chapter MCQ score', () => {
     expect([0,1,6,7,8,9,10].map(n => starsForScore(n,10))).toEqual([0,1,1,2,2,3,3]);
   });
-  test('certificate stays locked until all four chapters are checked', () => {
+  test('certificate stays locked until all five chapters are checked', () => {
     expect(certificateStatus({ex1:{stars:3,correct:10,total:10}},0).eligible).toBe(false);
+    const four=Object.fromEntries(['ex1','ex2','ex3','ex4'].map(id=>[id,{stars:3,correct:10,total:10}]));
+    expect(certificateStatus(four,0).eligible).toBe(false);
   });
-  test('certificate respects selected star requirement', () => {
-    const scores=Object.fromEntries(['ex1','ex2','ex3','ex4'].map(id=>[id,{stars:2,correct:8,total:10}]));
-    expect(certificateStatus(scores,8).eligible).toBe(true);
-    expect(certificateStatus(scores,9).eligible).toBe(false);
-    expect(certificateStatus(scores,8).earned).toBe(8);
+  test('certificate respects selected star requirement across five chapters', () => {
+    const scores=Object.fromEntries(['ex1','ex2','ex3','ex4','ex5'].map(id=>[id,{stars:2,correct:8,total:10}]));
+    expect(certificateStatus(scores,10).eligible).toBe(true);
+    expect(certificateStatus(scores,11).eligible).toBe(false);
+    expect(certificateStatus(scores,10).earned).toBe(10);
   });
   test('legacy topic quiz scores do not count towards certificate', () => {
     expect(certificateStatus({'q1.3':{stars:3,correct:7,total:7}},0).earned).toBe(0);

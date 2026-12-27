@@ -11,6 +11,7 @@ import { rabiPages, rabiChapter } from "./rabi";
 import { islamPages } from "./islam";
 import { extraRabiPages, extraRabiTopics } from "./rabi-extra";
 import { quranGuidePages } from "./quran-guide";
+import { namazChapter, namazPages } from "./namaz";
 
 export const images = { cover, nature, childrenMadinah, familySalam, architecture, wudu, ramadan, quran };
 
@@ -1008,6 +1009,7 @@ export const chapters = [
     ],
   },
   { ...rabiChapter, topics: [...rabiChapter.topics, ...extraRabiTopics] },
+  namazChapter,
 ];
 
 const lessons = (items: Page[]) => items.filter(p => p.kind !== "quiz");
@@ -1023,6 +1025,7 @@ export const pages: Page[] = [
   { kind: "practice", topic: "3.3", title: { en: "3.3 Arabic Numbers & Tracing Slate", ur: "٣.٣ عربی اعداد اور لکھنے کی مشق" } },
   ...quranGuidePages, ...chapterExercise("3"),
   ...lessons(rabiPages), ...extraRabiPages, ...chapterExercise("4"),
+  ...namazPages, ...chapterExercise("5"),
   { kind: "certificate" }, { kind: "back" },
 ];
 

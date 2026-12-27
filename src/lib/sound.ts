@@ -60,3 +60,9 @@ export function playStars(n: number) {
   const notes = [523.25, 659.25, 783.99, 1046.5];
   for (let i = 0; i <= n; i++) tone(notes[i] ?? 1046.5, i * 0.12, 0.25, "triangle", 0.07);
 }
+
+export function playCelebration() {
+  const fanfare = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5, 1318.5];
+  const times = [0, 0.09, 0.18, 0.27, 0.42, 0.52, 0.64];
+  fanfare.forEach((freq, i) => tone(freq, times[i] ?? i * 0.1, 0.34, "triangle", 0.085));
+}
