@@ -90,7 +90,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "A bilingual English and Urdu book of Islamic ethics and worship for ages 6–14.",
       },
       { property: "og:type", content: "book" },
+      { property: "og:image", content: "/pwa-512x512.png" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "/pwa-512x512.png" },
+      { name: "theme-color", content: "#1e6e64" },
+      { name: "mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-status-bar-style", content: "default" },
+      { name: "apple-mobile-web-app-title", content: "Ikhlaqiat" },
     ],
     links: [
       {
@@ -103,7 +110,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400..700;1,400&family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400..700&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "icon", href: "/favicon.ico", sizes: "any" },
+      { rel: "icon", href: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { rel: "icon", href: "/pwa-192x192.png", type: "image/png", sizes: "192x192" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
     ],
   }),
 
@@ -129,6 +140,14 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+
+  useEffect(() => {
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").catch(() => {
+        // Ignore service worker registration errors in restricted preview frames.
+      });
+    }
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
